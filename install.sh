@@ -70,6 +70,10 @@ for ver in gtk-3.0 gtk-4.0; do
     done
 done
 
+mkdir -p "$HOME/.config/xdg-desktop-portal"
+backup_path "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf" "config/xdg-desktop-portal/hyprland-portals.conf"
+cp "$ROOT/config/xdg-desktop-portal/hyprland-portals.conf" "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+
 mkdir -p "$HOME/.config/hypr"
 for file in hypridle.conf hyprlock.conf hyprpaper.conf; do
     backup_path "$HOME/.config/hypr/$file" "config/hypr/$file"

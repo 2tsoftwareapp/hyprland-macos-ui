@@ -159,6 +159,13 @@ Non-negotiable, verified before merge:
 
 ## 9. Known limits (honest list)
 
+- **GTK4 portal picker (xdg-desktop-portal-gnome) does not work under Hyprland**:
+  verified 2026-11-30 — the backend hard-refuses non-GNOME sessions ("Non-compatible
+  display server, exposing settings only"), its systemd unit has
+  `Requisite=graphical-session.target` which Hyprland never provides, and env
+  impersonation is unreliable. File/folder pickers therefore come from
+  xdg-desktop-portal-gtk (GTK3) — styled by `gtk-3.0/gtk.css`, which is why that
+  file exists. Re-test the GNOME backend after major distro upgrades.
 - **Qt-native file dialogs** (apps that bypass the portal) cannot be themed
   by GTK CSS. Mitigation, not covered here: qt6ct/kvantum theme.
 - **Eww widgets** have limited AT-SPI exposure; Island actions are pointer +
