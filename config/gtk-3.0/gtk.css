@@ -1,0 +1,92 @@
+/* Finder-style polish for GTK3 — loaded automatically by every GTK3 app.
+   Mirrors the GTK4 finder.css design language: dark palette, macOS blue
+   accent (#0a84ff), compact rows, rounded controls. Main beneficiaries:
+   xdg-desktop-portal-gtk file/folder pickers and native GTK3 app dialogs. */
+
+/* ── Base ── */
+* { caret-color: #f5f5f7; }
+
+window, window.background, dialog, .dialog, filechooser, .csd {
+  background-color: #17191f;
+  color: #f5f5f7;
+}
+
+/* ── Header bar: macOS toolbar height, compact buttons ── */
+headerbar { min-height: 46px; padding: 0 10px; background-color: #1c1e24; border-bottom: 1px solid rgba(255,255,255,0.08); }
+headerbar .title { font-weight: 700; }
+headerbar button, headerbar button.image-button, headerbar button.text-button {
+  min-height: 28px; min-width: 28px; padding: 0 8px; border-radius: 6px;
+  background-image: none; border-color: rgba(255,255,255,0.10); }
+headerbar button:hover { background-color: rgba(255,255,255,0.10); }
+
+/* ── Buttons ── */
+button { min-height: 26px; padding: 0 12px; border-radius: 6px; background-image: none; }
+button:hover { background-color: rgba(255,255,255,0.08); }
+button.suggested-action {
+  background-color: #0a84ff; background-image: none; color: #ffffff;
+  border-color: transparent; }
+button.suggested-action:hover { background-color: #3395ff; color: #ffffff; }
+button.suggested-action:disabled { background-color: rgba(10,132,255,0.35); color: rgba(255,255,255,0.55); }
+button.destructive-action { color: #ff453a; }
+
+/* ── Entries / search ── */
+entry, entry.search, searchentry entry {
+  min-height: 28px; border-radius: 6px; padding: 0 8px;
+  background-color: rgba(255,255,255,0.07); color: #f5f5f7;
+  border-color: rgba(255,255,255,0.12); }
+entry:focus { border-color: #0a84ff; }
+
+/* ── Sidebar (file chooser places): 24px rows, blue selection ── */
+placessidebar, .sidebar, placessidebar viewport, .sidebar viewport {
+  background-color: #14161b; background-image: none; }
+placessidebar row, .sidebar row {
+  min-height: 24px; padding: 0 8px; margin: 1px 6px; border-radius: 6px;
+  color: rgba(255,255,255,0.85); }
+placessidebar row image, .sidebar row image { margin-right: 6px; }
+placessidebar row:hover, .sidebar row:hover { background-color: rgba(255,255,255,0.07); }
+placessidebar row:selected, .sidebar row:selected,
+placessidebar row:selected:hover, .sidebar row:selected:hover {
+  background-color: rgba(10,132,255,0.85); color: #ffffff; background-image: none; }
+placessidebar row:selected image { color: #ffffff; }
+placessidebar separator, .sidebar separator { background-color: rgba(255,255,255,0.08); }
+
+/* ── File list / treeview: compact rows, blue selection ── */
+treeview, treeview.view, .view { background-color: #17191f; color: #f5f5f7; }
+treeview.view:selected, treeview:selected, .view:selected {
+  background-color: #0a84ff; color: #ffffff; }
+treeview:hover, treeview.view:hover { background-color: rgba(255,255,255,0.05); }
+treeview header button, treeview header button:hover {
+  min-height: 24px; padding: 0 8px; border-radius: 0;
+  background-color: #1c1e24; color: rgba(255,255,255,0.70);
+  border-color: rgba(255,255,255,0.08); background-image: none; }
+
+/* ── Path bar ── */
+.path-bar button, pathbar button, .path-bar button.text-button {
+  min-height: 24px; padding: 0 8px; border-radius: 5px;
+  background-image: none; color: rgba(255,255,255,0.85); }
+.path-bar button:hover, pathbar button:hover { background-color: rgba(255,255,255,0.08); }
+.path-bar button:checked, pathbar button:checked { background-color: rgba(255,255,255,0.14); color: #ffffff; }
+
+/* ── Popovers / menus ── */
+popover, popover.background, .popover, menu {
+  background-color: rgba(30,31,38,0.98); color: #f5f5f7;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+popover modelbutton, modelbutton, menuitem {
+  min-height: 22px; padding: 2px 10px; border-radius: 5px; }
+popover modelbutton:hover, modelbutton:hover, menuitem:hover {
+  background-color: #0a84ff; color: #ffffff; background-image: none; }
+popover separator, menu separator, menuitem separator { background-color: rgba(255,255,255,0.10); }
+
+/* ── Scrollbars: thin, macOS-like overlay feel ── */
+scrollbar slider { min-width: 8px; min-height: 8px; border-radius: 99px;
+  background-color: rgba(255,255,255,0.25); border: none; }
+scrollbar slider:hover { background-color: rgba(255,255,255,0.40); }
+scrollbar, scrollbar trough { background-color: transparent; border: none; }
+
+/* ── Misc ── */
+scrolledwindow undershoot.top, scrolledwindow undershoot.bottom,
+scrolledwindow undershoot.start, scrolledwindow undershoot.end { background-image: none; }
+rubberband, .rubberband { background-color: rgba(10,132,255,0.25); border: 1px solid rgba(10,132,255,0.6); }
+selection { background-color: rgba(10,132,255,0.45); color: #ffffff; }
+tooltip, tooltip.background { background-color: rgba(24,26,32,0.96); color: #f5f5f7; border-radius: 8px; }
+paned > separator { background-color: rgba(255,255,255,0.06); }

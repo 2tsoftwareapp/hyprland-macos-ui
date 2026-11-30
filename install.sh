@@ -62,10 +62,12 @@ copy_tree "$ROOT/config/hypr-ui" "$HOME/.config/hypr-ui" "config/hypr-ui"
 mkdir -p "$HOME/.config/eww"
 copy_tree "$ROOT/config/eww/island" "$HOME/.config/eww/island" "config/eww/island"
 
-mkdir -p "$HOME/.config/gtk-4.0"
-for file in gtk.css gtk-dark.css; do
-    backup_path "$HOME/.config/gtk-4.0/$file" "config/gtk-4.0/$file"
-    cp "$ROOT/config/gtk-4.0/$file" "$HOME/.config/gtk-4.0/$file"
+for ver in gtk-3.0 gtk-4.0; do
+    mkdir -p "$HOME/.config/$ver"
+    for file in gtk.css gtk-dark.css; do
+        backup_path "$HOME/.config/$ver/$file" "config/$ver/$file"
+        cp "$ROOT/config/$ver/$file" "$HOME/.config/$ver/$file"
+    done
 done
 
 mkdir -p "$HOME/.config/hypr"
@@ -96,6 +98,7 @@ ln -sfn "$HOME/.config/hypr-ui/notifications" "$HOME/.config/swaync"
 render_home "$HOME/.config/hypr-ui"
 render_home "$HOME/.config/eww/island"
 render_home "$HOME/.config/hypr"
+render_home "$HOME/.config/gtk-3.0"
 render_home "$HOME/.config/gtk-4.0"
 
 # Restore executable bits because archives and some filesystems do not preserve them.
