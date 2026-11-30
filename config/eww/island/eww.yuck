@@ -96,7 +96,7 @@
   :geometry (geometry :anchor "top center" :x "0px" :y "-36px" :width "1px" :height "1px")
   :stacking "overlay"
   :exclusive false
-  :focusable true
+  :focusable false
   :namespace "hypr-ui-island"
   (box :class "island-frame" :orientation "vertical" :space-evenly false
     (island :monitor monitor)))
