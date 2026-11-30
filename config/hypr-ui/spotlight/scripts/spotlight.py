@@ -335,6 +335,27 @@ def launch_action(action_str):
         else:
             subprocess.Popen(["xdg-open", target], cwd=HOME, env=env, start_new_session=True)
 
+EXT_ICON_MAP = {
+    ".pdf": "application-pdf",
+    ".png": "image-x-generic", ".jpg": "image-x-generic", ".jpeg": "image-x-generic",
+    ".gif": "image-x-generic", ".webp": "image-x-generic", ".svg": "image-x-generic",
+    ".mp4": "video-x-generic", ".mkv": "video-x-generic", ".mov": "video-x-generic",
+    ".webm": "video-x-generic", ".avi": "video-x-generic",
+    ".mp3": "audio-x-generic", ".flac": "audio-x-generic", ".wav": "audio-x-generic",
+    ".ogg": "audio-x-generic", ".m4a": "audio-x-generic",
+    ".zip": "package-x-generic", ".tar": "package-x-generic", ".gz": "package-x-generic",
+    ".xz": "package-x-generic", ".7z": "package-x-generic", ".rar": "package-x-generic",
+    ".xlsx": "x-office-spreadsheet", ".xls": "x-office-spreadsheet",
+    ".csv": "x-office-spreadsheet", ".ods": "x-office-spreadsheet",
+    ".docx": "x-office-document", ".doc": "x-office-document", ".odt": "x-office-document",
+    ".pptx": "x-office-presentation", ".ppt": "x-office-presentation",
+}
+
+
+def file_icon(path):
+    return EXT_ICON_MAP.get(os.path.splitext(path)[1].lower(), "text-x-generic")
+
+
 def print_entries():
     # Header directives for Rofi
     print("\0markup-rows\x1ftrue")
@@ -365,7 +386,9 @@ def print_entries():
 
         # If it's an app, format cleanly
         if r_type in ["app", "appimage"]:
-            line = f"<b>{name}</b>  <span alpha='65%' size='small'>Recent</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
+            app = apps_by_path.get(act.split(":", 1)[1], {})
+            label = app.get("generic") or "Application"
+            line = f"<b>{name}</b>  <span alpha='65%' size='small'>{label}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
             output_lines.append(line)
             recent_apps_shown += 1
             if recent_apps_shown >= 4:
@@ -384,7 +407,7 @@ def print_entries():
                 act = f"app:{matching_app['path']}"
                 if act not in seen_actions:
                     seen_actions.add(act)
-                    line = f"<b>{matching_app['name']}</b>  <span alpha='65%' size='small'>Recent</span>\0icon\x1f{matching_app['icon']}\x1finfo\x1f{act}\x1fmeta\x1frecent {matching_app['name']} {matching_app['keywords']}"
+                    line = f"<b>{matching_app['name']}</b>  <span alpha='65%' size='small'>{matching_app.get('generic') or 'Application'}</span>\0icon\x1f{matching_app['icon']}\x1finfo\x1f{act}\x1fmeta\x1frecent {matching_app['name']} {matching_app['keywords']}"
                     output_lines.append(line)
                     recent_apps_shown += 1
                     if recent_apps_shown >= 4:
@@ -402,13 +425,9 @@ def print_entries():
         rel_dir = os.path.dirname(rf).replace(HOME, "~") or "~"
         if len(rel_dir) > 42:
             rel_dir = "..." + rel_dir[-38:]
-        icon = "folder" if os.path.isdir(rf) else "text-x-generic"
-        if bn.endswith(".png") or bn.endswith(".jpg"):
-            icon = "image-x-generic"
-        elif bn.endswith(".pdf"):
-            icon = "application-pdf"
+        icon = "folder" if os.path.isdir(rf) else file_icon(rf)
 
-        line = f"<b>{bn}</b>  <span alpha='65%' size='small'>Recent File — {rel_dir}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1frecent file {bn} {rf}"
+        line = f"<b>{bn}</b>  <span alpha='65%' size='small'>{rel_dir}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1frecent file {bn} {rf}"
         output_lines.append(line)
         recent_files_shown += 1
         if recent_files_shown >= 4:
@@ -424,7 +443,7 @@ def print_entries():
         name = a["name"]
         icon = a["icon"]
         meta = f"{name} {a.get('generic', '')} {a.get('keywords', '')} {a.get('comment', '')} application"
-        line = f"<b>{name}</b>  <span alpha='65%' size='small'>Application</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
+        line = f"<b>{name}</b>  <span alpha='65%' size='small'>{a.get('generic') or 'Application'}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
         output_lines.append(line)
 
     # 3. OPEN WINDOWS SECTION (Switch Window)
@@ -457,7 +476,8 @@ def print_entries():
             act = f"folder:{k_path}"
             if act not in seen_actions:
                 seen_actions.add(act)
-                line = f"<b>{k_name}</b>  <span alpha='65%' size='small'>Folder</span>\0icon\x1f{k_icon}\x1finfo\x1f{act}\x1fmeta\x1ffolder directory {k_name}"
+                short_path = k_path.replace(HOME, '~')
+                line = f"<b>{k_name.replace(' (Directory)', '')}</b>  <span alpha='65%' size='small'>{short_path}</span>\0icon\x1f{k_icon}\x1finfo\x1f{act}\x1fmeta\x1ffolder directory {k_name}"
                 output_lines.append(line)
 
     # Print all entries
