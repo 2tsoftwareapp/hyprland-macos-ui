@@ -365,7 +365,7 @@ def print_entries():
 
         # If it's an app, format cleanly
         if r_type in ["app", "appimage"]:
-            line = f"<b>{name}</b>  <span alpha='45%' size='small'>Recent</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
+            line = f"<b>{name}</b>  <span alpha='65%' size='small'>Recent</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
             output_lines.append(line)
             recent_apps_shown += 1
             if recent_apps_shown >= 4:
@@ -384,7 +384,7 @@ def print_entries():
                 act = f"app:{matching_app['path']}"
                 if act not in seen_actions:
                     seen_actions.add(act)
-                    line = f"<b>{matching_app['name']}</b>  <span alpha='45%' size='small'>Recent</span>\0icon\x1f{matching_app['icon']}\x1finfo\x1f{act}\x1fmeta\x1frecent {matching_app['name']} {matching_app['keywords']}"
+                    line = f"<b>{matching_app['name']}</b>  <span alpha='65%' size='small'>Recent</span>\0icon\x1f{matching_app['icon']}\x1finfo\x1f{act}\x1fmeta\x1frecent {matching_app['name']} {matching_app['keywords']}"
                     output_lines.append(line)
                     recent_apps_shown += 1
                     if recent_apps_shown >= 4:
@@ -398,8 +398,8 @@ def print_entries():
             continue
         seen_actions.add(act)
         bn = os.path.basename(rf)
-        # short relative dir for display
-        rel_dir = rf.replace(HOME, "~")
+        # parent dir only for display — full path would repeat the filename
+        rel_dir = os.path.dirname(rf).replace(HOME, "~") or "~"
         if len(rel_dir) > 42:
             rel_dir = "..." + rel_dir[-38:]
         icon = "folder" if os.path.isdir(rf) else "text-x-generic"
@@ -408,7 +408,7 @@ def print_entries():
         elif bn.endswith(".pdf"):
             icon = "application-pdf"
 
-        line = f"<b>{bn}</b>  <span alpha='45%' size='small'>Recent File — {rel_dir}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1frecent file {bn} {rf}"
+        line = f"<b>{bn}</b>  <span alpha='65%' size='small'>Recent File — {rel_dir}</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1frecent file {bn} {rf}"
         output_lines.append(line)
         recent_files_shown += 1
         if recent_files_shown >= 4:
@@ -424,7 +424,7 @@ def print_entries():
         name = a["name"]
         icon = a["icon"]
         meta = f"{name} {a.get('generic', '')} {a.get('keywords', '')} {a.get('comment', '')} application"
-        line = f"<b>{name}</b>  <span alpha='45%' size='small'>Application</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
+        line = f"<b>{name}</b>  <span alpha='65%' size='small'>Application</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
         output_lines.append(line)
 
     # 3. OPEN WINDOWS SECTION (Switch Window)
@@ -437,7 +437,7 @@ def print_entries():
         display_title = title
         if len(display_title) > 55:
             display_title = display_title[:52] + "..."
-        line = f"<b>{display_title}</b>  <span alpha='45%' size='small'>Open Window</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
+        line = f"<b>{display_title}</b>  <span alpha='65%' size='small'>Open Window</span>\0icon\x1f{icon}\x1finfo\x1f{act}\x1fmeta\x1f{meta}"
         output_lines.append(line)
 
     # 4. FREQUENT FOLDERS & QUICK ACCESS
@@ -457,7 +457,7 @@ def print_entries():
             act = f"folder:{k_path}"
             if act not in seen_actions:
                 seen_actions.add(act)
-                line = f"<b>{k_name}</b>  <span alpha='45%' size='small'>Folder</span>\0icon\x1f{k_icon}\x1finfo\x1f{act}\x1fmeta\x1ffolder directory {k_name}"
+                line = f"<b>{k_name}</b>  <span alpha='65%' size='small'>Folder</span>\0icon\x1f{k_icon}\x1finfo\x1f{act}\x1fmeta\x1ffolder directory {k_name}"
                 output_lines.append(line)
 
     # Print all entries
@@ -465,19 +465,16 @@ def print_entries():
         print(l)
 
 def main():
-    # If ROFI_INFO or argument is passed, an item was selected!
-    info = os.environ.get("ROFI_INFO")
-    if not info and len(sys.argv) > 1 and sys.argv[1]:
-        # If no ROFI_INFO, check sys.argv[1]
-        raw_arg = sys.argv[1]
-        # In custom script mode, raw_arg might be the display string if info was empty
-        info = raw_arg
+    # Selection is signaled by rofi passing the row text as argv[1] (ROFI_RETV=1).
+    # Never decide from ROFI_INFO alone: rofi leaks ROFI_* env into launched apps,
+    # so any rofi later spawned from those apps (or their shells) inherits a stale
+    # ROFI_INFO and would render an empty list.
+    if len(sys.argv) > 1 and sys.argv[1]:
+        info = os.environ.get("ROFI_INFO") or sys.argv[1]
 
-    if info:
         launch_action(info)
         sys.exit(0)
-    else:
-        print_entries()
+    print_entries()
 
 if __name__ == "__main__":
     main()
