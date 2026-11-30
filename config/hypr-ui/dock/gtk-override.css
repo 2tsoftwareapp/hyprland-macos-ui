@@ -17,3 +17,14 @@ button#active.dock-button:hover {
   outline: none;
   -gtk-icon-filter: none;
 }
+/* Keyboard focus must remain visible even though mouse hover uses magnification. */
+.dock-button:focus-visible,
+button.dock-button:focus-visible {
+    outline: 2px solid rgba(181, 231, 255, 0.95);
+    outline-offset: 2px;
+}
+
+.dock-button:focus-visible image,
+button.dock-button:focus-visible image {
+    transform: translateY(-8px) scale(1.28);
+}

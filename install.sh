@@ -103,6 +103,7 @@ chmod +x \
     "$HOME/.config/hypr-ui/audio/toggle.sh" \
     "$HOME/.config/hypr-ui/bin/minimize-toggle.sh" \
     "$HOME/.config/hypr-ui/bin/outside-click.py" \
+    "$HOME/.config/hypr-ui/bin/reduced-motion.sh" \
     "$HOME/.config/hypr-ui/bin/theme-toggle.sh" \
     "$HOME/.config/hypr-ui/calendar/calendar-popup.py" \
     "$HOME/.config/hypr-ui/calendar/calendar-toggle.sh" \

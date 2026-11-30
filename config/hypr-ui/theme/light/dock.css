@@ -26,3 +26,5 @@ popover.dock-popover button:hover { background-color: #007aff; color: #ffffff; }
 popover.dock-popover button.dock-menu-btn:active,
 popover.dock-popover button:active { background-color: #0062cc; color: #ffffff; }
 popover.dock-popover separator { background-color: rgba(0, 0, 0, 0.10); }
+.dock-button:focus-visible,
+button.dock-button:focus-visible { outline-color: rgba(0, 91, 135, 0.90); }

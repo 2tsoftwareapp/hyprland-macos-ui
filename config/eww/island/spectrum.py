@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+REDUCED_MOTION = Path.home() / ".config/hypr-ui/reduced-motion"
 
 
 def main():
@@ -23,7 +24,8 @@ def main():
         for line in process.stdout:
             values = line.decode("ascii").strip().strip(";").split(";")
             if len(values) == 12:
-                output = json.dumps([max(0, min(100, int(v))) for v in values])
+                levels = [0] * 12 if REDUCED_MOTION.exists() else [max(0, min(100, int(v))) for v in values]
+                output = json.dumps(levels)
                 if output != previous:
                     print(output, flush=True)
                     previous = output

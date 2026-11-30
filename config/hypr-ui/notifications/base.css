@@ -44,8 +44,8 @@ blankwindow,
   border: none;
   border-radius: 999px;
   box-shadow: none;
-  min-width: 20px;
-  min-height: 20px;
+  min-width: 24px;
+  min-height: 24px;
   margin: 6px 6px 0 0;
 }
 
@@ -62,6 +62,11 @@ blankwindow,
 
 .notification-row:focus {
   background: transparent;
+}
+
+.notification-row:focus .notification {
+  outline: 2px solid rgba(181, 231, 255, 0.90);
+  outline-offset: 2px;
 }
 
 .notification-row .notification-background {
@@ -181,6 +186,11 @@ blankwindow,
   background: transparent;
 }
 
+.notification-group:focus .notification {
+  outline: 2px solid rgba(181, 231, 255, 0.90);
+  outline-offset: 2px;
+}
+
 .notification-group .notification-group-close-button .close-button {
   margin: 4px 8px;
 }
@@ -273,8 +283,8 @@ blankwindow,
   background: #3a3d46;
   border: none;
   border-radius: 999px;
-  min-width: 26px;
-  min-height: 14px;
+  min-width: 42px;
+  min-height: 24px;
   margin: 0;
   padding: 1px;
   box-shadow: none;
@@ -288,8 +298,8 @@ blankwindow,
   background: #f5f5f7;
   border: none;
   border-radius: 999px;
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 18px;
+  min-height: 18px;
   margin: 0;
   box-shadow: none;
 }

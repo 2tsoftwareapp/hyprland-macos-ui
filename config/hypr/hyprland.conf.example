@@ -213,6 +213,8 @@ bind = $mainMod, J, togglesplit,
 bind = $mainMod, F, fullscreen, 0
 bind = $mainMod, L, exec, hyprlock
 bind = $mainMod, N, exec, ~/.config/hypr-ui/notifications/toggle.sh
+bind = $mainMod SHIFT, I, exec, /usr/bin/python3 ~/.config/eww/island/control.py toggle focused
+bind = SUPER ALT, M, exec, ~/.config/hypr-ui/bin/reduced-motion.sh
 # Super+G is intentionally unbound: HyprExpo can turn black on some multi-monitor setups.
 # Ctrl+Tab jumps to the other monitor. Alt+Tab cycles windows on the current monitor.
 bind = CTRL, TAB, focusmonitor, +1
