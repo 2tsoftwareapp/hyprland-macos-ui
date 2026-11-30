@@ -1,0 +1,102 @@
+(deflisten state
+  :initial '{"expanded":"","theme":"dark","clock":"","date":"","error":"","media":{"available":false,"playing":false,"title":"","artist":"","source":"","track":"","cover":"","cover_style":"background-image:none;","elapsed":"0:00","total":"LIVE","percent":0,"can_seek":false,"can_previous":false,"can_next":false,"can_toggle":false,"offset":0,"offset_big":0},"dismissed":false,"pinned":false}'
+  "/usr/bin/python3 $HOME/.config/eww/island/service.py")
+(deflisten spectrum :initial '[0,0,0,0,0,0,0,0,0,0,0,0]'
+  "/usr/bin/python3 $HOME/.config/eww/island/spectrum.py")
+
+(defwidget waves []
+  (box :class "waves" :space-evenly false :spacing 2 :height 20 :valign "center"
+    (for level in spectrum
+      (box :class "wave" :valign "center"
+        :style "min-height: ${2 + (state.media.playing ? level : 0) * 0.18}px;"))))
+
+(defwidget art [size]
+  (box :class "art ${size == 80 ? 'large' : 'small'}"
+    :width size :height size :valign "center" :style {state.media.cover_style}
+    (label :visible {state.media.cover == ""} :class "art-fallback" :text "󰎈")))
+
+(defwidget marquee-title [wide]
+  (scroll :class "marquee" :hscroll true :vscroll false :width wide :height 20
+    (transform :translate-x "${wide == 200 ? state.media.offset : state.media.offset_big}px"
+      (label :class "title" :text {state.media.title} :show-truncated false :xalign 0))))
+
+(defwidget island [monitor]
+  (eventbox
+    :onhover "/usr/bin/python3 $HOME/.config/eww/island/control.py enter '${monitor}'"
+    :onhoverlost "/usr/bin/python3 $HOME/.config/eww/island/control.py leave '${monitor}'"
+    (box :orientation "vertical" :space-evenly false
+      :class "capsule ${state.theme} ${state.media.available && !state.dismissed ? 'media' : 'idle'} ${state.dismissed && state.media.available ? 'has-restore' : ''} ${state.expanded == monitor ? 'expanded' : ''}"
+      (scroll :class "pill-viewport" :hscroll true :vscroll false :height 32
+        (stack :class "pill-header" :same-size false :transition "crossfade"
+          :selected {state.expanded == monitor ? 2 : (state.media.available && !state.dismissed ? 1 : 0)}
+          (box :class "clock-row" :space-evenly false :spacing 8 :halign "center"
+            (eventbox :cursor "pointer"
+              :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py toggle '${monitor}'"
+              (box :space-evenly false :spacing 10
+                (label :class "clock-icon" :text "󰥔")
+                (label :class "clock" :text {state.clock})))
+            (button :class "restore-button" :visible {state.dismissed && state.media.available}
+              :tooltip "Show the tracked media again"
+              :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py restore '${monitor}'" "󰎈"))
+          (eventbox :cursor "pointer"
+            :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py toggle '${monitor}'"
+            (box :class "compact-row" :space-evenly false :spacing 10
+              (art :size 24)
+              (marquee-title :wide 200)
+              (waves)))
+          (box :class "expanded-heading" :space-evenly false :spacing 4
+            (eventbox :hexpand true :cursor "pointer"
+              :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py toggle '${monitor}'"
+              (box :space-evenly false
+                (label :class "eyebrow" :hexpand true :xalign 0 :text {state.media.available ? "NOW PLAYING" : "TODAY"})
+                (label :class "source" :text {state.media.source})
+                (label :class "chevron" :text "󰅃")))
+            (button :class "island-action pin ${state.pinned ? 'active-pin' : ''}"
+              :tooltip {state.pinned ? "Unpin" : "Pin: keep the card when the pointer leaves or clicks outside"}
+              :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py pin '${monitor}'" "󰐃")
+            (button :class "island-action dismiss" :tooltip "Hide Island; playback continues"
+              :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py dismiss" "󰅖"))))
+      (revealer :reveal {state.expanded == monitor} :transition "slidedown" :duration "380ms"
+        (revealer :reveal {state.expanded == monitor} :transition "slideright" :duration "380ms"
+          (box :class "expanded-body" :orientation "vertical" :space-evenly false :spacing 12
+            (box :visible {state.media.available} :orientation "vertical" :space-evenly false :spacing 14
+              (box :class "track-row" :space-evenly false :spacing 16
+                (art :size 80)
+                (box :class "track-info" :orientation "vertical" :space-evenly false :spacing 6 :valign "center"
+                  (marquee-title :wide 252)
+                  (label :class "artist" :text {state.media.artist} :xalign 0 :limit-width 30)
+                  (label :class "playback-status" :xalign 0 :text {state.media.playing ? "Playing" : "Paused"})))
+              (box :class "timeline" :orientation "vertical" :space-evenly false :spacing 4
+                (scale :class "seek" :orientation "horizontal" :min 0 :max 100
+                  :value {state.media.percent} :active {state.media.can_seek}
+                  :onchange "/usr/bin/python3 $HOME/.config/eww/island/control.py seek '${state.media.track}' {}"
+                  :tooltip {state.media.can_seek ? "Drag or click to seek" : "This media does not support seeking"})
+                (box :space-evenly false
+                  (label :class "time" :text {state.media.elapsed} :hexpand true :xalign 0)
+                  (label :class "time" :text {state.media.total} :xalign 1)))
+              (centerbox :class "transport"
+                (box :halign "start" (waves))
+                (box :space-evenly false :spacing 10 :halign "center"
+                  (button :class "transport-button" :active {state.media.can_previous} :tooltip "Previous track"
+                    :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py previous" "󰒮")
+                  (button :class "play-button" :active {state.media.can_toggle} :tooltip "Play / Pause"
+                    :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py play-pause"
+                    (label :text {state.media.playing ? "󰏤" : "󰐊"}))
+                  (button :class "transport-button" :active {state.media.can_next} :tooltip "Next track"
+                    :onclick "/usr/bin/python3 $HOME/.config/eww/island/control.py next" "󰒭"))
+                (box :width 46)))
+            (box :visible {!state.media.available} :class "idle-body" :orientation "vertical" :spacing 12 :space-evenly false
+              (label :class "idle-date" :text {state.date})
+              (label :class "artist" :text "No media is playing"))
+            (label :visible {state.error != ""} :class "error" :text {state.error} :wrap true :limit-width 45)))))))
+
+(defwindow island [monitor screen]
+  :monitor screen
+  ; Eww 0.6 respects Waybar's 48px exclusive zone: -36px places the pill at y=12.
+  :geometry (geometry :anchor "top center" :x "0px" :y "-36px" :width "1px" :height "1px")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  :namespace "hypr-ui-island"
+  (box :class "island-frame" :orientation "vertical" :space-evenly false
+    (island :monitor monitor)))

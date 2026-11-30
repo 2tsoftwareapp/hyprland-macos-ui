@@ -1,0 +1,12 @@
+/* swayosd HUD — macOS-style rounded glass pill */
+window#osd {
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(28,29,36,0.86);
+}
+window#osd #container { margin: 14px 18px; }
+window#osd image, window#osd label { color: #f5f5f7; font-family: "Ubuntu Sans"; font-size: 13px; }
+window#osd progressbar:disabled, window#osd image:disabled { opacity: 0.5; }
+window#osd progressbar, window#osd segmentedprogress { min-height: 6px; border-radius: 999px; background: transparent; border: none; }
+window#osd trough, window#osd segment { min-height: inherit; border-radius: inherit; border: none; background: rgba(255,255,255,0.22); }
+window#osd progress, window#osd segment.active { min-height: inherit; border-radius: inherit; border: none; background: #f5f5f7; }

@@ -1,0 +1,11 @@
+/* light: finder.css tints were written for dark sheets */
+window.nautilus-window .content-pane { background-color: rgba(255, 255, 255, 0.82); }
+/* WhiteSur-Light paints the hover path bubble white-on-light */
+.floating-bar { background-color: rgba(246, 246, 248, 0.96); border: 1px solid rgba(0, 0, 0, 0.12); }
+.floating-bar label { color: #1d1d1f; }
+dialog.alert .response-area button.destructive,
+dialog.alert button.destructive,
+dialog.alert button.destructive-action { background-color: rgba(0, 0, 0, 0.05); }
+dialog.alert .response-area button.destructive:hover,
+dialog.alert button.destructive:hover,
+dialog.alert button.destructive-action:hover { background-color: rgba(0, 0, 0, 0.10); }

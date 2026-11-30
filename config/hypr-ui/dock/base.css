@@ -1,0 +1,145 @@
+/* macOS Glass Floating Dock for nwg-dock (GTK4 valid CSS) */
+window#mac-dock,
+window.mac-dock,
+window.background.mac-dock,
+.mac-dock,
+window.background,
+window,
+.background {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+#box {
+    /* same liquid-glass as the top bar (window#waybar) */
+    background-color: rgba(255, 255, 255, 0.07);
+    background-clip: padding-box;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 22px;
+    padding: 6px 12px 2px 12px;
+    margin: 18px 0 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+window#mac-dock tooltip,
+window#mac-dock tooltip.background,
+tooltip.background {
+    background-color: rgba(24, 26, 32, 0.94);
+    background-clip: padding-box;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 4px 10px;
+}
+
+.dock-button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 14px;
+    padding: 2px;
+    margin: 0 3px;
+}
+
+/* macOS-style magnify + lift on hover */
+.dock-button image {
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+    transform-origin: 50% 100%;
+}
+
+.dock-button,
+.dock-button:hover,
+.dock-button:active,
+.dock-button:focus,
+.dock-button:focus-visible,
+.dock-button:checked,
+button.dock-button.flat:hover,
+#active.dock-button {
+    background: none;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.dock-button:hover image {
+    transform: translateY(-8px) scale(1.28);
+}
+
+.dock-button:active image {
+    transform: translateY(-4px) scale(1.12);
+    filter: brightness(0.8);
+}
+
+/* Running-app dot (image asset is a circle; empty asset for non-running) */
+.dock-indicator {
+    margin-top: 1px;
+    opacity: 0.95;
+}
+
+/* ── macOS Context Menu (Popover) ── */
+popover.dock-popover {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+popover.dock-popover > contents {
+    min-width: 175px;
+    background-color: rgba(24, 26, 32, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    background-clip: padding-box;
+    padding: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+popover.dock-popover arrow {
+    background: transparent;
+    border: none;
+}
+
+popover.dock-popover button.dock-menu-btn,
+popover.dock-popover button.flat,
+popover.dock-popover button {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    box-shadow: none;
+    padding: 3px 10px;
+    margin: 1px 0;
+    min-height: 24px;
+    min-width: 170px;
+    color: rgba(255, 255, 255, 0.90);
+    font-size: 13px;
+    font-weight: 400;
+    font-family: "Ubuntu Sans", "Adwaita Sans", sans-serif;
+    transition: background-color 0.08s ease;
+}
+
+popover.dock-popover button.dock-menu-btn:hover,
+popover.dock-popover button.flat:hover,
+popover.dock-popover button:hover {
+    background-color: #0a84ff;
+    color: #ffffff;
+}
+
+popover.dock-popover button.dock-menu-btn:active,
+popover.dock-popover button:active {
+    background-color: #0071e3;
+    color: #ffffff;
+}
+
+popover.dock-popover separator {
+    background-color: rgba(255, 255, 255, 0.12);
+    margin: 3px 4px;
+    min-height: 1px;
+    border: none;
+}

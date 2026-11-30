@@ -1,0 +1,134 @@
+{
+    "layer": "bottom",
+    "position": "top",
+    "height": 40,
+    "margin-top": 8,
+    "margin-left": 14,
+    "margin-right": 14,
+    "spacing": 2,
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "custom/island-spacer"
+    ],
+    "modules-right": [
+        "clock#calendar",
+        "cpu",
+        "memory",
+        "network",
+        "pulseaudio",
+        "custom/recording",
+        "custom/notification",
+        "custom/power",
+        "tray"
+    ],
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "active": "",
+            "default": "",
+            "urgent": ""
+        }
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 26,
+        "separate-outputs": true
+    },
+    "cpu": {
+        "format": "  {usage}%",
+        "tooltip": false,
+        "interval": 2
+    },
+    "memory": {
+        "format": "  {}%",
+        "interval": 2
+    },
+    "network": {
+        "interval": 2,
+        "align": 0.5,
+        "format": "{icon}  󰁅 {bandwidthDownBytes}  󰁝 {bandwidthUpBytes}",
+        "format-wifi": "{icon}  󰁅 {bandwidthDownBytes}  󰁝 {bandwidthUpBytes}",
+        "format-ethernet": "󰈀  󰁅 {bandwidthDownBytes}  󰁝 {bandwidthUpBytes}",
+        "format-linked": "{ifname}  󰁅 {bandwidthDownBytes}  󰁝 {bandwidthUpBytes}",
+        "format-disconnected": "Offline",
+        "format-disabled": "Off",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "tooltip-format": "{ifname} · {ipaddr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname} · {ipaddr}",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+        "tooltip-format-disconnected": "No network connection"
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Muted",
+        "on-click": "@HOME@/.config/hypr-ui/audio/toggle.sh",
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+        "scroll-step": 2,
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "Volume {volume}%\nClick: open controls · Right-click: mute"
+    },
+    "custom/recording": {
+        "exec": "if [ -f \"$XDG_RUNTIME_DIR/screen-record-start\" ] && pgrep -x wf-recorder >/dev/null; then start=$(cat \"$XDG_RUNTIME_DIR/screen-record-start\"); elapsed=$(( $(date +%s) - start )); printf '{\"text\":\"● REC %02d:%02d\",\"class\":\"recording\",\"tooltip\":\"Recording screen — click to stop\"}\\n' $((elapsed/60)) $((elapsed%60)); else printf '{\"text\":\"\",\"class\":\"idle\",\"tooltip\":\"\"}\\n'; fi",
+        "return-type": "json",
+        "interval": 1,
+        "signal": 8,
+        "on-click": "@HOME@/.config/hypr-ui/bin/screen-record.sh"
+    },
+    "custom/notification": {
+        "tooltip": true,
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "@HOME@/.config/hypr-ui/notifications/toggle.sh",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "",
+            "none": "",
+            "dnd-notification": "",
+            "dnd-none": "",
+            "inhibited-notification": "",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "",
+            "dnd-inhibited-none": ""
+        }
+    },
+    "custom/power": {
+        "format": "",
+        "tooltip": true,
+        "on-click": "/usr/bin/python3 @HOME@/.config/hypr-ui/bin/power-menu.py",
+        "tooltip-format": "Power · Restart / Shutdown"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+    "custom/island-spacer": {
+        "format": " ",
+        "tooltip": false
+    },
+    "clock#calendar": {
+        "format": "󰃭  {:%d/%m %H:%M}",
+        "tooltip-format": "Calendar · {:%d/%m/%Y}",
+        "on-click": "@HOME@/.config/hypr-ui/calendar/calendar-toggle.sh"
+    }
+}

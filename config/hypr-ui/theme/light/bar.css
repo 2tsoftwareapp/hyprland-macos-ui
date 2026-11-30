@@ -1,0 +1,57 @@
+/* light: macOS light glass — frosted white shell, dark text, light pills */
+window#waybar {
+    background: rgba(245, 248, 252, 0.90);
+    color: #1d1d1f;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    text-shadow: none;
+}
+#workspaces,
+#window,
+#clock, #cpu, #memory, #network, #pulseaudio, #custom-notification, #custom-power, #tray {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+    text-shadow: none;
+}
+window#waybar.empty #window,
+#window.empty { background: transparent; border-color: transparent; }
+#workspaces button { color: rgba(0, 0, 0, 0.62); text-shadow: none; }
+#workspaces button:hover { background: rgba(0, 0, 0, 0.06); color: #1d1d1f; }
+#workspaces button.active {
+    background: rgba(0, 0, 0, 0.12);
+    color: #000000;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+}
+#workspaces button.urgent { background: rgba(255, 59, 48, 0.85); color: #ffffff; }
+#clock:hover { background: rgba(255, 255, 255, 0.80); border-color: rgba(0, 0, 0, 0.12); }
+#cpu { color: #1a7f37; }
+#memory { color: #a2550a; }
+#network { color: #5b2fc4; }
+#network.disconnected,
+#network.disabled { color: rgba(0, 0, 0, 0.45); }
+#pulseaudio { color: #0060b6; }
+tooltip.background,
+tooltip.background.csd {
+    background-color: rgba(246, 246, 248, 0.97);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.60);
+}
+tooltip label { color: #1d1d1f; text-shadow: none; }
+
+#power-menu {
+    background: rgba(246, 246, 248, 0.97);
+    border-color: rgba(0, 0, 0, 0.14);
+    color: #1d1d1f;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+#power-menu button label { color: #1d1d1f; }
+#power-menu button:hover,
+#power-menu button:focus { background: #0069df; }
+#power-menu button:hover label,
+#power-menu button:focus label { color: #ffffff; }
+#custom-power:hover { background: rgba(255, 255, 255, 0.80); }
+
+#clock.calendar:hover, #cpu:hover, #memory:hover, #network:hover, #pulseaudio:hover, #custom-notification:hover, #custom-power:hover, #tray:hover {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: rgba(30, 45, 65, 0.18);
+}

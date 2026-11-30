@@ -1,0 +1,299 @@
+* {
+  font-family: "Ubuntu Sans", "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: #f5f5f7;
+}
+
+notificationwindow,
+blankwindow,
+.blank-window,
+.floating-notifications {
+  background: transparent;
+}
+
+.control-center {
+  /* liquid glass, same as the top bar */
+  /* shell = the same glass as the top bar */
+  background-color: rgba(17, 23, 32, 0.78);
+  background: rgba(17, 23, 32, 0.78);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.50);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 10px 8px 8px 8px;
+}
+
+.control-center .control-center-list {
+  background: transparent;
+}
+
+.control-center .control-center-list-placeholder {
+  opacity: 0.70;
+  font-size: 13px;
+}
+
+.control-center .control-center-list .notification {
+  box-shadow: none;
+}
+
+.close-button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f5f5f7;
+  text-shadow: none;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  box-shadow: none;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 6px 6px 0 0;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border: none;
+  box-shadow: none;
+}
+
+.notification-row {
+  background: none;
+  outline: none;
+}
+
+.notification-row:focus {
+  background: transparent;
+}
+
+.notification-row .notification-background {
+  padding: 3px 4px;
+}
+
+/* inner elements = waybar's dark pills (rgba(8,10,14,.28)) */
+.notification-row .notification-background .notification {
+  background: rgba(17, 23, 32, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: none;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: rgba(255, 69, 58, 0.72);
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+  padding: 8px 10px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #f5f5f7;
+  border-radius: 14px;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover {
+  -gtk-icon-filter: none;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content {
+  background: transparent;
+  padding: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+  -gtk-icon-filter: none;
+  -gtk-icon-size: 32px;
+  border-radius: 8px;
+  margin: 0 10px 0 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .app-icon {
+  -gtk-icon-filter: none;
+  -gtk-icon-size: 14px;
+  -gtk-icon-shadow: none;
+  margin: 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box label {
+  filter: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  font-size: 11px;
+  font-weight: 500;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: none;
+  margin-right: 22px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar {
+  margin-top: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .body-image {
+  margin-top: 6px;
+  background-color: transparent;
+  -gtk-icon-filter: none;
+}
+
+.notification-row .notification-background .notification .notification-alt-actions {
+  background: none;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  padding: 0 8px 8px 8px;
+}
+
+.notification-row .notification-background .notification .notification-action > button {
+  border-radius: 10px;
+  color: #f5f5f7;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+}
+
+.notification-group {
+  transition: opacity 160ms ease;
+}
+
+.notification-group:focus {
+  background: transparent;
+}
+
+.notification-group .notification-group-close-button .close-button {
+  margin: 4px 8px;
+}
+
+.notification-group .notification-group-buttons,
+.notification-group .notification-group-headers {
+  margin: 0 8px;
+  color: #f5f5f7;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+  color: #f5f5f7;
+  -gtk-icon-size: 16px;
+}
+
+.notification-group.collapsed.not-expanded {
+  opacity: 0.80;
+}
+
+/* Toast banner: standalone glass card */
+.floating-notifications .notification-row .notification-background .notification {
+  background: rgba(17, 23, 32, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  box-shadow: none;
+}
+
+.floating-notifications .notification-row .notification-background {
+  padding: 6px 14px 0 4px;
+}
+
+.widget {
+  margin: 2px 6px;
+  padding: 4px 4px;
+  border-radius: 12px;
+  background: transparent;
+}
+
+.widget-title {
+  /* title row = dark pill, like a top-bar module */
+  background: rgba(8, 10, 14, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 5px 8px 5px 12px;
+  margin: 0 0 4px 0;
+}
+
+.widget-title > label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.widget-title > button {
+  margin: 0;
+  padding: 4px 12px;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.28);
+  color: #f5f5f7;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.widget-title > button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* DND: compact toggle pulled up into the title row, left of "Clear All" */
+.widget-dnd {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: -30px 92px 8px 218px;
+  min-height: 0;
+}
+
+.widget-dnd label {
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 6px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.widget-dnd switch {
+  background: #3a3d46;
+  border: none;
+  border-radius: 999px;
+  min-width: 26px;
+  min-height: 14px;
+  margin: 0;
+  padding: 1px;
+  box-shadow: none;
+}
+
+.widget-dnd switch:checked {
+  background: #0a84ff;
+}
+
+.widget-dnd switch slider {
+  background: #f5f5f7;
+  border: none;
+  border-radius: 999px;
+  min-width: 12px;
+  min-height: 12px;
+  margin: 0;
+  box-shadow: none;
+}
+
+.widget-label > label {
+  font-size: 13px;
+}

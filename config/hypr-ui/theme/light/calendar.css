@@ -1,0 +1,23 @@
+/* light */
+window, window.background {
+  background-color: rgba(245, 248, 252, 0.90);
+  color: #1d1d1f;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  text-shadow: none;
+}
+.cal-time, .cal-nav-title { color: #1d1d1f; }
+.cal-date { color: rgba(0, 0, 0, 0.65); }
+.cal-nav-btn { background: rgba(0, 0, 0, 0.06); color: #1d1d1f; border: 1px solid rgba(0, 0, 0, 0.08); }
+.cal-nav-btn:hover { background: rgba(0, 0, 0, 0.12); }
+.cal-dow { color: rgba(0, 0, 0, 0.55); }
+.cal-day { color: rgba(0, 0, 0, 0.85); }
+.cal-day:hover { background: rgba(0, 0, 0, 0.07); }
+.cal-day.other { color: rgba(0, 0, 0, 0.45); }
+.cal-day.today { background: #1d1d1f; color: #ffffff; }
+.cal-day.selected:not(.today) { background: rgba(0, 0, 0, 0.07); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.cal-selected { color: rgba(0, 0, 0, 0.65); }
+.cal-today-btn { background: rgba(0, 0, 0, 0.06); color: #1d1d1f; border: 1px solid rgba(0, 0, 0, 0.10); }
+.cal-today-btn:hover { background: rgba(0, 0, 0, 0.12); }
+.cal-nav-btn:focus, .cal-day:focus, .cal-today-btn:focus {
+  outline-color: rgba(0, 91, 135, 0.65);
+}

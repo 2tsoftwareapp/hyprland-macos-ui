@@ -1,0 +1,126 @@
+/* Finder polish — loaded after WhiteSur by ~/.config/gtk-4.0/gtk{,-dark}.css.
+   Applies to all GTK4/libadwaita apps (menus, dialogs, buttons); list sizing targets Nautilus. */
+
+/* Toolbar */
+headerbar { min-height: 52px; padding: 0 10px; }
+headerbar .title, headerbar windowtitle .title { font-weight: 700; }
+headerbar button { min-height: 28px; min-width: 28px; padding: 0 8px; border-radius: 6px; }
+
+/* Sidebar: 24px rows, 6px icon gap */
+.navigation-sidebar row, placessidebar row { min-height: 24px; padding: 0 8px; border-radius: 6px; margin: 1px 6px; }
+placessidebar row image, .navigation-sidebar row image { margin-right: 6px; -gtk-icon-size: 16px; }
+
+/* Lists / columns: 22px rows */
+listview > row, columnview > listview > row, list row { min-height: 22px; padding-top: 0; padding-bottom: 0; }
+listview > row image, columnview row image { margin-right: 6px; }
+columnview > listview > row > cell { padding: 0 8px; }
+
+/* Menus and popovers */
+popover > contents, popover.menu > contents { border-radius: 10px; padding: 5px; }
+popover modelbutton, popover.menu modelbutton { min-height: 22px; padding: 0 10px; border-radius: 5px; }
+popover modelbutton:hover, popover.menu modelbutton:hover,
+popover modelbutton:focus { background-color: #0a84ff; color: #ffffff; }
+popover separator { margin: 4px 6px; }
+
+/* Dialogs / sheets */
+window.dialog, window.messagedialog, dialog-host > dialog, window.dialog.message { border-radius: 12px; }
+window.messagedialog .dialog-vbox, .message-area { padding: 16px; }
+window.dialog button, window.messagedialog button, dialog button { min-height: 28px; padding: 0 14px; border-radius: 6px; }
+button.suggested-action { background-color: #0a84ff; background-image: none; color: #ffffff; border-color: transparent; }
+button.suggested-action:hover { background-color: #3395ff; }
+button.destructive-action { border-radius: 6px; }
+entry, searchentry { min-height: 28px; border-radius: 6px; padding: 0 8px; }
+
+/* Hide Column View beta badge */
+.mc-beta-badge { opacity: 0; min-width: 0; min-height: 0; }
+
+/* ── Alert dialogs (AdwAlertDialog): compact macOS-style ── */
+dialog.alert sheet, dialog.alert.floating sheet, window.dialog.alert {
+  min-width: 260px; border-radius: 12px; }
+dialog.alert .message-area { padding: 20px 20px 12px 20px; }
+dialog.alert .heading, dialog.alert .title { font-size: 13px; font-weight: 700; }
+dialog.alert .body { font-size: 11px; }
+dialog.alert .response-area { padding: 0 16px 16px 16px; }
+dialog.alert .response-area button, dialog.alert button.text-button {
+  min-height: 24px; padding: 0 12px; border-radius: 6px; font-size: 13px; }
+dialog.alert .response-area button.suggested, dialog.alert button.suggested {
+  background-color: #0a84ff; background-image: none; color: #fff; }
+dialog.alert .response-area button.destructive, dialog.alert button.destructive {
+  background-color: rgba(255,255,255,0.10); background-image: none; color: #ff453a; }
+dialog.alert .response-area button.destructive:hover { background-color: rgba(255,255,255,0.16); }
+/* lighter scrim behind sheets */
+dialog > .dimming, .dimming { background-color: rgba(0,0,0,0.18); }
+
+/* ── Lists: no rounded zebra, flatter rows ── */
+columnview > listview > row, listview.view > row, .view > row {
+  border-radius: 0; margin: 0; }
+columnview row:nth-child(even), listview row:nth-child(even) { background-color: transparent; }
+columnview > listview > row > cell { padding: 0 8px; }
+
+/* ── Alert fixes: real libadwaita node names ── */
+dialog.alert .heading-bin label.title-2, dialog.alert .heading-bin label { font-size: 13px; font-weight: 700; }
+dialog.alert .body { font-size: 11px; }
+dialog.alert button.default, dialog.alert button.suggested-action {
+  background-color: #0a84ff; background-image: none; color: #fff; border-color: transparent; }
+dialog.alert button.destructive-action {
+  background-color: rgba(255,255,255,0.10); background-image: none; color: #ff453a; border-color: transparent; }
+dialog.alert button.destructive-action:hover { background-color: rgba(255,255,255,0.16); }
+floating-sheet dimming { background-color: rgba(0,0,0,0.18); }
+
+/* ── Menu items: beat WhiteSur specificity; blue hover, no focus ring ── */
+popover.menu.background > contents { border-radius: 10px; padding: 5px; }
+popover.menu.background modelbutton.flat { min-height: 22px; padding: 0 10px; margin: 0; border-radius: 5px; outline: none; box-shadow: none; border-color: transparent; }
+popover.menu.background modelbutton.flat:hover,
+popover.menu.background modelbutton.flat:focus,
+popover.menu.background modelbutton.flat:focus-visible,
+popover.menu.background modelbutton.flat:selected { background-color: #0a84ff; background-image: none; color: #fff; outline: none; box-shadow: none; }
+popover.menu.background modelbutton.flat:hover label,
+popover.menu.background modelbutton.flat:focus label { color: #fff; }
+popover.menu.background separator { margin: 4px 6px; }
+
+/* ── AdwDialog sheets (New Folder, etc.): compact macOS look ── */
+dialog.floating:not(.alert) sheet { border-radius: 12px; }
+dialog.floating:not(.alert) sheet headerbar { min-height: 38px; padding: 0 8px; }
+dialog.floating:not(.alert) sheet row.entry { min-height: 38px; border-radius: 6px; }
+dialog.floating:not(.alert) sheet button.suggested-action {
+  min-height: 24px; padding: 0 14px; border-radius: 6px; background-color: #0a84ff; background-image: none; color: #fff; }
+dialog.floating:not(.alert) sheet button.suggested-action:disabled,
+dialog.alert button.suggested-action:disabled { background-color: rgba(10,132,255,0.35); color: rgba(255,255,255,0.55); }
+
+/* ── nwg-dock macOS floating glass dock ── */
+window#mac-dock,
+window.mac-dock,
+window.background.mac-dock,
+.mac-dock {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/* ── Finder liquid glass (same material as the top bar) ──
+   Window + sidebar are glass (Hyprland blurs the window behind);
+   the file list stays a darker tint so names remain readable. */
+window.nautilus-window,
+window.nautilus-window.background {
+  background-color: rgba(255, 255, 255, 0.07);
+}
+window.nautilus-window .sidebar-pane,
+window.nautilus-window .sidebar-pane headerbar,
+window.nautilus-window .navigation-sidebar,
+window.nautilus-window placessidebar {
+  background-color: transparent;
+  background-image: none;
+}
+window.nautilus-window .content-pane {
+  background-color: rgba(20, 21, 26, 0.80);
+}
+window.nautilus-window .content-pane headerbar,
+window.nautilus-window .content-pane .view,
+window.nautilus-window .content-pane listview,
+window.nautilus-window .content-pane columnview,
+window.nautilus-window .content-pane gridview {
+  background-color: transparent;
+  background-image: none;
+}

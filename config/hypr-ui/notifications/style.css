@@ -1,0 +1,5 @@
+/* swaync
+   Dark styles live in base.css; theme/current -> dark|light adds the mode override.
+   Switch with ~/.config/hypr-ui/bin/theme-toggle.sh (Super+Shift+T). */
+@import url("file://@HOME@/.config/hypr-ui/notifications/base.css");
+@import url("file://@HOME@/.config/hypr-ui/theme/current/notifications.css");

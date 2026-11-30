@@ -1,0 +1,272 @@
+# ==============================================================================
+# Hyprland configuration example
+# Original hardware: Intel i5-10400, Intel UHD 630 (i915), two 1080p monitors
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. MONITOR SETUP (DUAL MONITORS)
+# DP-1 is the left primary monitor; HDMI-A-1 is the right secondary monitor.
+# ------------------------------------------------------------------------------
+monitor = DP-1, 1920x1080@60, 0x0, 1
+monitor = HDMI-A-1, 1920x1080@60, 1920x0, 1
+
+# hyprwinwrap/live-mpv is intentionally not used.
+
+# Pin workspaces to separate monitors.
+workspace = 1, monitor:DP-1, default:true, persistent:true
+workspace = 2, monitor:DP-1, persistent:true
+workspace = 3, monitor:DP-1, persistent:true
+workspace = 4, monitor:HDMI-A-1, default:true, persistent:true
+workspace = 5, monitor:HDMI-A-1, persistent:true
+workspace = 6, monitor:HDMI-A-1, persistent:true
+
+# ------------------------------------------------------------------------------
+# 2. DEFAULT PROGRAMS
+# ------------------------------------------------------------------------------
+$terminal = ghostty
+$fileManager = nautilus
+$menu = ~/.config/hypr-ui/spotlight/spotlight.sh
+
+# ------------------------------------------------------------------------------
+# 3. ENVIRONMENT (WAYLAND AND FCITX5 INPUT METHOD)
+# ------------------------------------------------------------------------------
+env = XCURSOR_THEME,MiniCute
+env = XCURSOR_SIZE,24
+env = HYPRCURSOR_SIZE,24
+env = XDG_CURRENT_DESKTOP,Hyprland
+env = XDG_SESSION_TYPE,wayland
+env = XDG_SESSION_DESKTOP,Hyprland
+
+# Wayland backend cho toolkit
+env = GDK_BACKEND,wayland,x11,*
+env = QT_QPA_PLATFORM,wayland;xcb
+env = QT_AUTO_SCREEN_SCALE_FACTOR,1
+env = QT_WAYLAND_DISABLE_WINDOWDECORATION,1
+env = SDL_VIDEODRIVER,wayland
+# GTK_THEME is set by ~/.config/hypr-ui/theme/current/hypr.conf (sourced from hypr-ui/hypr/ui.conf)
+env = CLUTTER_BACKEND,wayland
+
+# Electron / Chrome / VS Code Wayland support
+env = ELECTRON_OZONE_PLATFORM_HINT,auto
+env = NIXOS_OZONE_WL,1
+
+# Fcitx5 input method. Remove these three lines if you do not use it.
+env = GTK_IM_MODULE,fcitx
+env = QT_IM_MODULE,fcitx
+env = XMODIFIERS,@im=fcitx
+
+# ------------------------------------------------------------------------------
+# 4. BACKGROUND SERVICES (AUTOSTART)
+# ------------------------------------------------------------------------------
+exec-once = dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Hyprland
+exec-once = systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec-once = fcitx5 -d
+exec-once = waybar
+exec-once = hyprpaper
+exec-once = hypridle
+exec-once = ~/.config/hypr-ui/notifications/run.sh
+exec-once = ~/.config/hypr-ui/dock/dock.sh
+
+# ------------------------------------------------------------------------------
+# 5. KEYBOARD AND MOUSE
+# ------------------------------------------------------------------------------
+input {
+    kb_layout = us
+    kb_variant =
+    kb_model =
+    kb_options =
+    kb_rules =
+
+    follow_mouse = 1
+    sensitivity = 0 # -1.0 - 1.0, 0 is the default
+
+    touchpad {
+        natural_scroll = false
+    }
+}
+
+# ------------------------------------------------------------------------------
+# 6. LOOK AND FEEL
+# ------------------------------------------------------------------------------
+general {
+    gaps_in = 6
+    gaps_out = 14
+    border_size = 2
+    col.active_border = rgba(7aa2f7ee) rgba(9ece6aee) 45deg
+    col.inactive_border = rgba(414868aa)
+    layout = dwindle
+    resize_on_border = true
+    allow_tearing = false
+}
+
+decoration {
+    rounding = 12
+    active_opacity = 1.0
+    inactive_opacity = 1.0
+
+    shadow {
+        enabled = true
+        range = 20
+        render_power = 3
+        color = rgba(0,0,0,0.35)
+    }
+
+    # Modest blur: Intel UHD 630. Needed for liquid-glass Waybar/calendar.
+    blur {
+        enabled = true
+        size = 6
+        passes = 2
+        new_optimizations = true
+        ignore_opacity = true
+        xray = false
+        vibrancy = 0.22
+        noise = 0.012
+    }
+}
+
+animations {
+    enabled = yes
+
+    bezier = easeOutQuint, 0.23, 1, 0.32, 1
+    bezier = easeInOutCubic, 0.65, 0.05, 0.36, 1
+    bezier = linear, 0, 0, 1, 1
+    bezier = almostLinear, 0.5, 0.5, 0.75, 1.0
+    bezier = quick, 0.15, 0, 0.1, 1
+
+    animation = global, 1, 8, default
+    animation = border, 1, 5, easeOutQuint
+    animation = windows, 1, 4, easeOutQuint
+    animation = windowsIn, 1, 4, easeOutQuint, popin 85%
+    animation = windowsOut, 1, 2, linear, popin 85%
+    animation = fadeIn, 1, 2, almostLinear
+    animation = fadeOut, 1, 2, almostLinear
+    animation = workspaces, 1, 3.5, easeInOutCubic, slide
+}
+
+dwindle {
+    pseudotile = true
+    preserve_split = true
+}
+
+misc {
+    # vfr=false: the other monitor can lose its image after Mission Control (hyprexpo); keep vfr off
+    vfr = false
+    vrr = 0
+    force_default_wallpaper = 0
+    disable_hyprland_logo = true
+    disable_hyprland_guiutils_check = true
+    background_color = rgb(0b2233)
+}
+
+# Intel UHD 630 dual-monitor: HW cursor + page-flip segfaulted libaquamarine 0.10.0
+cursor {
+    no_hardware_cursors = true
+}
+
+debug {
+    disable_logs = false
+}
+
+# ------------------------------------------------------------------------------
+# 7. WINDOW RULES
+# ------------------------------------------------------------------------------
+# Disabled so app maximize/fullscreen-1 requests aren't suppressed (backup in pre-win-actions)
+# windowrule {
+#     name = suppress-maximize-events
+#     match:class = .*
+#     suppress_event = maximize
+# }
+
+windowrule {
+    name = float-calculator
+    match:class = ^(org.gnome.Calculator)$
+    float = yes
+}
+
+windowrule {
+    name = float-pavucontrol
+    match:class = ^(pavucontrol)$
+    float = yes
+}
+
+windowrule {
+    name = float-nm-connection-editor
+    match:class = ^(nm-connection-editor)$
+    float = yes
+}
+
+# ------------------------------------------------------------------------------
+# 8. KEYBINDINGS
+# ------------------------------------------------------------------------------
+$mainMod = SUPER
+
+# Core application actions
+bind = $mainMod, RETURN, exec, $terminal
+bind = $mainMod, Q, killactive,
+bind = CTRL SHIFT, W, killactive,
+bind = $mainMod, M, exit,
+bind = $mainMod, E, exec, $fileManager
+bind = $mainMod, V, togglefloating,
+bind = $mainMod, SPACE, exec, $menu
+bind = $mainMod, P, pseudo,
+bind = $mainMod, J, togglesplit,
+bind = $mainMod, F, fullscreen, 0
+bind = $mainMod, L, exec, hyprlock
+bind = $mainMod, N, exec, ~/.config/hypr-ui/notifications/toggle.sh
+# Super+G is intentionally unbound: HyprExpo can turn black on some multi-monitor setups.
+# Ctrl+Tab jumps to the other monitor. Alt+Tab cycles windows on the current monitor.
+bind = CTRL, TAB, focusmonitor, +1
+bind = ALT, TAB, cyclenext
+bind = ALT SHIFT, TAB, cyclenext, prev
+
+# Screenshots. exec uses sh because Hyprland does not expand pipes or command substitution.
+bind = , PRINT, exec, sh -c 'grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot" "Copied to clipboard"'
+bind = SHIFT, PRINT, exec, sh -c 'd="$HOME/Pictures/Screenshots"; mkdir -p "$d"; f="$d/$(date +%Y-%m-%d_%H-%M-%S).png"; grim "$f" && notify-send "Screenshot" "$f"'
+bind = SUPER SHIFT, S, exec, sh -c 'grim -g "$(slurp)" - | wl-copy && notify-send "Screenshot" "Copied to clipboard"'
+bind = SUPER SHIFT, R, exec, sh -c '$HOME/.config/hypr-ui/bin/screen-record.sh'
+
+# Window focus navigation
+bind = $mainMod, left, movefocus, l
+bind = $mainMod, right, movefocus, r
+bind = $mainMod, up, movefocus, u
+bind = $mainMod, down, movefocus, d
+
+# Switch workspaces (1 - 9)
+bind = $mainMod, 1, workspace, 1
+bind = $mainMod, 2, workspace, 2
+bind = $mainMod, 3, workspace, 3
+bind = $mainMod, 4, workspace, 4
+bind = $mainMod, 5, workspace, 5
+bind = $mainMod, 6, workspace, 6
+bind = $mainMod, 7, workspace, 7
+bind = $mainMod, 8, workspace, 8
+bind = $mainMod, 9, workspace, 9
+
+# Move the active window to another workspace
+bind = $mainMod SHIFT, 1, movetoworkspace, 1
+bind = $mainMod SHIFT, 2, movetoworkspace, 2
+bind = $mainMod SHIFT, 3, movetoworkspace, 3
+bind = $mainMod SHIFT, 4, movetoworkspace, 4
+bind = $mainMod SHIFT, 5, movetoworkspace, 5
+bind = $mainMod SHIFT, 6, movetoworkspace, 6
+bind = $mainMod SHIFT, 7, movetoworkspace, 7
+bind = $mainMod SHIFT, 8, movetoworkspace, 8
+bind = $mainMod SHIFT, 9, movetoworkspace, 9
+
+# Move the active window to the other monitor
+bind = $mainMod SHIFT, left, movewindow, l
+bind = $mainMod SHIFT, right, movewindow, r
+
+# Hold Super and drag with the left mouse button to move windows; right button resizes.
+bindm = $mainMod, mouse:272, movewindow
+bindm = $mainMod, mouse:273, resizewindow
+
+# Live wallpaper is intentionally not used.
+
+# macOS-style UI mods (Files, calendar, Spotlight, notifications) live in one folder.
+source = ~/.config/hypr-ui/hypr/ui.conf
+
+# quickshort
+exec-once = quickshort
+bind = SUPER ALT, S, exec, quickshort --capture
+bind = SUPER ALT, F, exec, quickshort --capture-full

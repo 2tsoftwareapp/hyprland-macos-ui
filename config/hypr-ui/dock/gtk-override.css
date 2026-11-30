@@ -1,0 +1,19 @@
+/* Dock: neutralise WhiteSur button hover/focus background (user-priority theme beats app CSS) */
+button.dock-button,
+button.dock-button:hover,
+button.dock-button:active,
+button.dock-button:focus,
+button.dock-button:focus-visible,
+button.dock-button:checked,
+button.dock-button.flat:hover,
+button#active.dock-button,
+button#active.dock-button:hover {
+  background: none;
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  -gtk-icon-filter: none;
+}

@@ -1,0 +1,14 @@
+/* light */
+configuration { icon-theme: "WhiteSur-light"; }
+* {
+    bg: #ffffff8c;
+    fg: #1d1d1f;
+    muted: #0000009e;
+    line: #0000001a;
+    accent: #007aff;
+}
+window { border-color: #ffffffa6; }
+button selected { background-color: #0000000f; }
+element { background-color: rgba(255, 255, 255, 0.55); }
+element selected.normal, element selected.active { background-color: @accent; text-color: #ffffff; }
+element-text { text-color: inherit; }

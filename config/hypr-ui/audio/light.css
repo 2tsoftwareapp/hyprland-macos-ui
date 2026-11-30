@@ -1,0 +1,12 @@
+window, window.background { background-color: rgba(245,248,252,0.90); color: #1d1d1f; border-color: rgba(255,255,255,0.15); }
+.title, .heading { color: #172235; }
+.close, .device-name { color: #526378; }
+.close:hover { background-color: rgba(0,45,70,0.08); color: #172235; }
+.channel { background-color: rgba(255,255,255,0.55); border-color: rgba(0,45,70,0.08); }
+.percent, .mute { color: #005b87; }
+.mute:hover { background-color: rgba(0,91,135,0.10); }
+.mute.muted { color: #a92f25; background-color: rgba(170,40,30,0.10); }
+scale trough { background-color: rgba(0,45,70,0.14); }
+scale highlight, scale slider { background-color: #1676a3; }
+button:focus { outline-color: rgba(0,91,135,0.60); }
+.error { color: #a92f25; }

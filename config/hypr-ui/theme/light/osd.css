@@ -1,0 +1,5 @@
+/* light */
+window#osd { border: 1px solid rgba(0,0,0,0.08); background: rgba(246,246,248,0.88); }
+window#osd image, window#osd label { color: #1d1d1f; }
+window#osd trough, window#osd segment { background: rgba(0,0,0,0.14); }
+window#osd progress, window#osd segment.active { background: #1d1d1f; }

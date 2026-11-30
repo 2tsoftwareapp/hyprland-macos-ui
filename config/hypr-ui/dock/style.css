@@ -1,0 +1,5 @@
+/* nwg-dock
+   Dark styles live in base.css; theme/current -> dark|light adds the mode override.
+   Switch with ~/.config/hypr-ui/bin/theme-toggle.sh (Super+Shift+T). */
+@import url("file://@HOME@/.config/hypr-ui/dock/base.css");
+@import url("file://@HOME@/.config/hypr-ui/theme/current/dock.css");
