@@ -180,9 +180,8 @@ def _anchor_panel(win: Gtk.Window) -> None:
     GtkLayerShell.set_keyboard_mode(win, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
 
-class CalendarPopup(Gtk.Application):
+class CalendarPopup:
     def __init__(self) -> None:
-        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.FLAGS_NONE)
         self._win: Gtk.Window | None = None
         self._time_lbl: Gtk.Label | None = None
         self._date_lbl: Gtk.Label | None = None
@@ -192,7 +191,7 @@ class CalendarPopup(Gtk.Application):
         self._view = date.today().replace(day=1)
         self._selected = date.today()
 
-    def do_activate(self) -> None:  # noqa: N802
+    def activate(self) -> None:
         if self._win is not None:
             self._win.present()
             return
@@ -214,7 +213,7 @@ class CalendarPopup(Gtk.Application):
                 1001,
             )
 
-        win = Gtk.ApplicationWindow(application=self, title="Calendar")
+        win = Gtk.Window(title="Calendar")
         _anchor_panel(win)
         win.set_default_size(POPOVER_W, POPOVER_H)
         win.set_size_request(POPOVER_W, POPOVER_H)
@@ -383,9 +382,9 @@ class CalendarPopup(Gtk.Application):
             return True
         return False
 
-    def do_shutdown(self) -> None:  # noqa: N802
+    def quit(self) -> None:
         _clear_pid()
-        Gtk.Application.do_shutdown(self)
+        Gtk.main_quit()
 
 
 def main() -> int:
@@ -395,7 +394,9 @@ def main() -> int:
     _write_pid()
     app = CalendarPopup()
     try:
-        return app.run(sys.argv)
+        app.activate()
+        Gtk.main()
+        return 0
     finally:
         _clear_pid()
 

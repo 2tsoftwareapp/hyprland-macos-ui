@@ -64,9 +64,8 @@ def anchor(window):
     GtkLayerShell.set_keyboard_mode(window, GtkLayerShell.KeyboardMode.ON_DEMAND)
 
 
-class AudioPanel(Gtk.Application):
+class AudioPanel:
     def __init__(self):
-        super().__init__(application_id="dev.hyprui.Audio", flags=Gio.ApplicationFlags.FLAGS_NONE)
         self.window = None
         self.pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
         self.widgets = {}
@@ -77,7 +76,7 @@ class AudioPanel(Gtk.Application):
         self.closing = False
         self.error = None
 
-    def do_activate(self):
+    def activate(self):
         if self.window:
             self.window.present()
             return
@@ -88,7 +87,7 @@ class AudioPanel(Gtk.Application):
             provider = Gtk.CssProvider()
             provider.load_from_path(str(ROOT / "light.css"))
             Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider, 1001)
-        window = Gtk.ApplicationWindow(application=self, title="Audio")
+        window = Gtk.Window(title="Audio")
         anchor(window)
         window.set_decorated(False)
         window.set_resizable(False)
@@ -271,7 +270,9 @@ class AudioPanel(Gtk.Application):
             return True
         return False
 
-    def do_shutdown(self):
+    def quit(self):
+        if self.closing:
+            return
         self.closing = True
         # Flush the last slider value if the panel closes during its 40ms debounce.
         for key, widgets in self.widgets.items():
@@ -280,7 +281,7 @@ class AudioPanel(Gtk.Application):
                 self.write_volume(key, self.devices[key]["id"], widgets["scale"].get_value())
         self.pool.shutdown(wait=True)
         PID.unlink(missing_ok=True)
-        Gtk.Application.do_shutdown(self)
+        Gtk.main_quit()
 
 
 def main():
@@ -290,7 +291,9 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: app.quit())
     PID.write_text(str(os.getpid()))
     try:
-        return app.run(sys.argv)
+        app.activate()
+        Gtk.main()
+        return 0
     finally:
         PID.unlink(missing_ok=True)
 
