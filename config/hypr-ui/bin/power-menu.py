@@ -80,6 +80,7 @@ def main():
     window.connect('key-press-event', key_press)
     window.connect('destroy', Gtk.main_quit)
     window.show_all()
+    window.set_focus(None)
     Gtk.main()
 
 
