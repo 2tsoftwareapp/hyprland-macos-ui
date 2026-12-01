@@ -106,26 +106,9 @@ render_home "$HOME/.config/gtk-3.0"
 render_home "$HOME/.config/gtk-4.0"
 
 # Restore executable bits because archives and some filesystems do not preserve them.
-chmod +x \
-    "$HOME/.config/hypr-ui/audio/toggle.sh" \
-    "$HOME/.config/hypr-ui/bin/minimize-toggle.sh" \
-    "$HOME/.config/hypr-ui/bin/outside-click.py" \
-    "$HOME/.config/hypr-ui/bin/reduced-motion.sh" \
-    "$HOME/.config/hypr-ui/bin/theme-toggle.sh" \
-    "$HOME/.config/hypr-ui/calendar/calendar-popup.py" \
-    "$HOME/.config/hypr-ui/calendar/calendar-toggle.sh" \
-    "$HOME/.config/hypr-ui/clipboard/clip.sh" \
-    "$HOME/.config/hypr-ui/dock/dock.sh" \
-    "$HOME/.config/hypr-ui/files/settings.sh" \
-    "$HOME/.config/hypr-ui/notifications/run.sh" \
-    "$HOME/.config/hypr-ui/notifications/toggle.sh" \
-    "$HOME/.config/hypr-ui/sakura/listener.sh" \
-    "$HOME/.config/hypr-ui/sakura/sakura.py" \
-    "$HOME/.config/hypr-ui/spotlight/spotlight.sh" \
-    "$HOME/.config/hypr-ui/spotlight/scripts/calc.sh" \
-    "$HOME/.config/hypr-ui/spotlight/scripts/files.sh" \
-    "$HOME/.config/hypr-ui/spotlight/scripts/spotlight.py" \
-    "$HOME/.config/eww/island/run.sh"
+# Covers every script recursively so newly added scripts cannot silently lose
+# their exec permission again (power-menu.py regression).
+find "$HOME/.config/hypr-ui" "$HOME/.config/eww/island" -type f \( -name "*.sh" -o -name "*.py" \) ! -name "vars.sh" -exec chmod +x {} +
 
 cat <<DONE
 Installed hyprland-macos-ui.
